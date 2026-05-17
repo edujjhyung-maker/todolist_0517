@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="심플하고 모던하며 생산성을 높여주는 아름다운 To-Do List 웹앱, TaskFlow">
+  <title>TaskFlow — 내 하루의 완벽한 흐름</title>
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Premium Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  
+  <!-- Core Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Elements -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Main Application Wrapper -->
+  <main class="app-container">
+    <!-- Header Area -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="logo-icon">
+          <span class="material-icons-round">done_all</span>
+        </div>
+        <div class="logo-text">
+          <h1>TaskFlow</h1>
+          <p>내 하루의 완벽한 흐름</p>
+        </div>
+      </div>
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="테마 전환">
+        <span class="material-icons-round" id="theme-icon">dark_mode</span>
+      </button>
+    </header>
+
+    <!-- Stats Dashboard Widget -->
+    <section class="stats-widget">
+      <div class="stat-box">
+        <span class="stat-label">남은 할 일</span>
+        <span class="stat-value" id="active-count">0</span>
+      </div>
+      <div class="stat-progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="stat-box align-right">
+        <span class="stat-label">완료율</span>
+        <span class="stat-value" id="completion-rate">0%</span>
+      </div>
+    </section>
+
+    <!-- Task Input Form -->
+    <section class="input-section">
+      <form id="todo-form">
+        <div class="input-wrapper">
+          <span class="material-icons-round input-icon">edit_note</span>
+          <input 
+            type="text" 
+            id="todo-input" 
+            placeholder="오늘의 집중할 일을 입력해보세요..." 
+            autocomplete="off" 
+            maxlength="80"
+            required
+          >
+          <button type="submit" id="add-btn" aria-label="할 일 추가">
+            <span class="material-icons-round">add</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtering & Control Bar -->
+    <section class="controls-section">
+      <div class="filter-tabs">
+        <button class="filter-btn active" data-filter="all">전체</button>
+        <button class="filter-btn" data-filter="active">진행 중</button>
+        <button class="filter-btn" data-filter="completed">완료됨</button>
+      </div>
+      <button id="clear-completed-btn" class="clear-btn" aria-label="완료된 항목 모두 삭제">
+        <span class="material-icons-round">cleaning_services</span>
+        <span>완료 비우기</span>
+      </button>
+    </section>
+
+    <!-- Task List Container -->
+    <section class="list-section">
+      <ul id="todo-list" class="todo-list">
+        <!-- Dynamic task items will be injected here by JS -->
+      </ul>
+
+      <!-- Empty State UI -->
+      <div id="empty-state" class="empty-state">
+        <div class="empty-illustration">
+          <div class="circle-pulse"></div>
+          <span class="material-icons-round empty-icon">assignment_turned_in</span>
+        </div>
+        <h3>오늘 계획을 시작해보세요!</h3>
+        <p>새로운 할 일을 추가하고 알차게 하루를 관리하세요.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Core JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
